@@ -25,10 +25,20 @@ Zotero 免费存储只有 300 MB，文库里悄悄堆满重复条目和几十 MB
 export ZOTERO_API_KEY=your_key
 export ZOTERO_USER_ID=your_user_id
 
-python3 zotero_tidy.py audit            # duplicates + storage report
+python3 zotero_tidy.py audit            # full audit report
+python3 zotero_tidy.py audit --json     # machine-readable, agent-friendly
 python3 zotero_tidy.py rename           # dry-run: preview renames
 python3 zotero_tidy.py rename --apply   # apply renames
 ```
+
+`audit` reports / 审计报告包含：
+
+- Duplicate DOIs / 重复 DOI
+- Orphan attachments with no parent item / 无父条目的孤儿附件
+- Items missing DOI or year / 缺 DOI、缺年份的条目
+- Largest attachments and storage by collection / 最大附件与按分类的存储占用
+- Trash counts toward the 300 MB quota — the report reminds you /
+  回收站计入 300 MB 配额，报告会提醒清理已确认的重复 PDF
 
 Rename format: `Short-Title_Author_Year.pdf` （短题名_作者_年份.pdf）.
 
